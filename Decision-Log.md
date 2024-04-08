@@ -3,10 +3,14 @@ Here, we log the various decisions we have made about the MiniTwit development, 
 # Choice of CI/CD platform
 
 - We have chosen GitHub actions
+- For our CI/CD setup, we wanted to use the tools we are already using to the furthest extent possible, to concentrate the number of platforms where our project is present, in the name of simplicity.
 - Since our version control is already facilitated on Github, it makes a lot of sense to locate the CI/CD pipeline in close proximity to the changing code.
+- Here, we have plenty of compute time, and the configuration is dead-simple.
+- Furthermore, by having our distributed version control and CI/CD pipeline on the same platform, we reap the benefits of having a close association between each change in code and the outcome of building and deploying the system with that change.
 - For example, we can implement an automated build-and-test procedure, that is triggered both when a Pull Request and when a new version is released. 
 - Currently, we have a build-and-test procedure that is required to pass for a Pull Request to be approved.
-- Furthermore, once a pull-request is successfully submitted, a secondary procedure creates a new release, packages it into a Docker image, and deploys it to the VM.
+- Another major impact of using GitHub Actions is that now the task of building our application is carried within GitHub, and not on our VM.
+In theory, this should free up some processing power on the VM, because the only purpose of the VM is now to execute the application (besides keeping up to date with the latest version of the software).
 
 # Choice of Deployment Target and Virtualization
 
