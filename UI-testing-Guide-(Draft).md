@@ -15,3 +15,8 @@ If needed, create a new test project, by run following commands:
 Run the following commands: 
 1. dotnet build; to build your project
 1. playwright install; This install the needed browsers, to perform our UI testing.  
+
+
+## Run In docker / test for pipeline 
+Run the following commands: 
+1. docker compose -f compose-test.yml up  
