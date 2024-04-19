@@ -19,4 +19,4 @@ Run the following commands:
 
 ## Run In docker / test for pipeline 
 Run the following commands: 
-1. docker compose -f compose-test.yml up  
+1. docker-compose -f compose-test.yml up --force-recreate --abort-on-container-exit --exit-code-from minitwit-uitests
