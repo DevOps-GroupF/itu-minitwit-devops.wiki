@@ -1,8 +1,6 @@
-# Logging
+# fluentd
 
-## fluentd
-
-### Fluentd Configuration {#fluentd-configuration .unnumbered}
+## Fluentd Configuration {#fluentd-configuration .unnumbered}
 
 Fluentd is configured to listen for incoming log data via the forward
 input plugin on port 24224. Log data from different sources
@@ -12,7 +10,7 @@ format for the corresponding log data. Log data is buffered using the
 buffer directive to handle data spikes or network outages, ensuring
 reliable log collection.
 
-### Docker Compose Configuration {#docker-compose-configuration .unnumbered}
+## Docker Compose Configuration {#docker-compose-configuration .unnumbered}
 
 A fluentd container is defined using the fluent/fluentd:v1.12-debian
 image. Each service in the Docker Compose file depends on the fluentd
