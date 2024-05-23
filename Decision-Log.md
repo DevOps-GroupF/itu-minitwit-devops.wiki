@@ -44,7 +44,7 @@ We chose to base our refactoring on ASP.NET Core Razor pages for the following r
 	- The DB uses a format specific to Flask that is difficult to parse.
 	- Furthermore supporting the current users would require supporting different hashing algorithms, creating a bespoke authentication system and hindering security.
 
-### Logging
+# Logging
 
 First we tried to implement our logging with kibana and elastic search,
 which worked on our local machines. The problem with this was that we
