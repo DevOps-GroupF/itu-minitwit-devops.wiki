@@ -43,3 +43,39 @@ We chose to base our refactoring on ASP.NET Core Razor pages for the following r
 - But, we are not going to support logging in to the users that are currently on the database.
 	- The DB uses a format specific to Flask that is difficult to parse.
 	- Furthermore supporting the current users would require supporting different hashing algorithms, creating a bespoke authentication system and hindering security.
+
+### Logging
+
+First we tried to implement our logging with kibana and elastic search,
+which worked on our local machines. The problem with this was that we
+only had 1GB RAM on our web server, which wasn't enough to run elastic
+search. To resolve that issue we looked for other technologies like
+fluentd.
+
+When facing implementing logging to a system several challenges come up,
+for example there are disparate log formats of different applications,
+logs that are scattered across multiple sources (data fragmentation),
+reliability concerns like network outages and routing different logs to
+different destinations based on the application or service.
+
+In order to manage these difficulties we decided to use fluentd. Fluentd
+is an open source data collector which processes the data from various
+sources, making it easier to manage and analyze. The following aspects
+show why fluentd is so powerful:
+
+-   **Unified Logging Layer:** Fluentd provides a unified platform for
+    collecting, transforming, and routing logs from diverse sources,
+    simplifying the log management process.
+
+-   **Data Agnosticism:** Regardless of the data source---be it
+    Prometheus metrics, Grafana dashboards, or application
+    logs---Fluentd seamlessly collects and processes data in a unified
+    format, fostering interoperability and ease of analysis.
+
+-   **Configurable Routing:** With Fluentd, we could effortlessly
+    configure log routing based on application or service, directing
+    logs to specific destinations for centralized storage and analysis.
+
+-   **Flexibility:** Fluentd's versatility enables us to send data from
+    any source to any destination, empowering us to adapt to evolving
+    logging requirements seamlessly.
